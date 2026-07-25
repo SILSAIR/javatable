@@ -11,29 +11,11 @@ public class DBC {
             );
 
             Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM USERS");
-            while (resultSet.next()){
-                System.out.println(resultSet.getString("username"));
-                System.out.println(resultSet.getString("password"));
+
+            {
+                String sql= ("DELETE FROM USERS WHERE username='john'");
+                int rows =statement.executeUpdate(sql);
             }
-
-//          String sql = "INSERT INTO USERS (username, password) VALUES ('john', '1234')";
-//          int rows = statement.executeUpdate(sql);
-//          System.out.println(rows + " row(s) inserted.");
-
-
-//          String sql = "UPDATE USERS SET password = '5678' WHERE username = 'john'";
-//          int rows = statement.executeUpdate(sql);
-//          System.out.println(rows + " row(s) updated.");
-
-
-//          String sql = "DELETE FROM USERS WHERE username = 'john'";
-//          int rows = statement.executeUpdate(sql);
-//          System.out.println(rows + " row(s) deleted.");
-
-
-
-
 
         }catch (SQLException e){
             e.printStackTrace();
